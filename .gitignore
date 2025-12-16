@@ -1,0 +1,19 @@
+# Ignore all MongoDB data folders
+**/mongo-data/
+**/journal/
+**/diagnostic.data/
+*.wt
+*.lock
+*.turtle
+*.log
+*.bson
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Node modules
+**/node_modules/
+
+# Docker
+*.env
