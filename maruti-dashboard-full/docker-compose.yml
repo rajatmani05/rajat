@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  maruti-backend:
+    build: ./backend
+    container_name: maruti-backend
+    ports:
+      - "5001:8080"
+    networks:
+      - maruti-net
+
+  maruti-frontend:
+    build: ./frontend
+    container_name: maruti-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - maruti-backend
+    networks:
+      - maruti-net
+
+networks:
+  maruti-net:
+    driver: bridge

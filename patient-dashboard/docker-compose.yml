@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mongo-patient:
+    image: mongo:8.0
+    container_name: mongo-patient
+    restart: unless-stopped
+    ports:
+      - "27018:27017"   # changed external port to 27018 to avoid clash
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+    volumes:
+      - mongo_patient_data:/data/db
+    networks:
+      - patient_net
+
+  backend:
+    build: ./backend
+    container_name: patient-backend
+    restart: unless-stopped
+    ports:
+      - "5001:5000"   # changed external port to 5001 to avoid clash
+    environment:
+      MONGO_URI: "mongodb://admin:admin123@mongo-patient:27017/patients_db?authSource=admin"
+    depends_on:
+      - mongo-patient
+    networks:
+      - patient_net
+
+  frontend:
+    build: ./frontend
+    container_name: patient-frontend
+    restart: unless-stopped
+    ports:
+      - "8081:3000"   # changed external port to 8081 to avoid clash
+    depends_on:
+      - backend
+    networks:
+      - patient_net
+
+volumes:
+  mongo_patient_data:
+
+networks:
+  patient_net:
+    driver: bridge
